@@ -2,7 +2,7 @@
 
 Static HTML reading pages built from Aozora Bunko text with aozora-wasm
 
-[Read the published pages](https://p4suta.github.io/aozora-wasm-static-html-example/).
+[Read the published pages](https://34dipity.github.io/aozora-wasm-static-html-example/).
 The generated site needs no client-side JavaScript.
 
 ## Build
@@ -21,7 +21,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for checks and [release integration](docs
 Texts and bibliographic data come from [Aozora Bunko](https://www.aozora.gr.jp/).
 This project is not an official Aozora Bunko service.
 `works.json` and `sources/` provide a development corpus.
-Releases require the pinned [rights-filtered corpus](https://github.com/P4suta/aozora-rights-filtered-corpus).
+Releases require the pinned [rights-filtered corpus](https://github.com/34dipity/aozora-rights-filtered-corpus).
 Its automated rights checks cover display in Japan and hosting in the United States and provide no guarantee for other jurisdictions.
 
 The verification and site-generation code, including the vendored `aozora` CSS, uses Apache-2.0 or MIT.
