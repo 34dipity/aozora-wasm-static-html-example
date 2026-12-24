@@ -54,7 +54,7 @@ enum ReleaseTask {
 
 #[derive(Debug, Args)]
 struct StableResolveArgs {
-    #[arg(long, default_value = "P4suta/aozora")]
+    #[arg(long, default_value = "34dipity/aozora")]
     repository: String,
     #[arg(long, default_value = "aozora-wasm")]
     npm_package: String,
@@ -83,7 +83,7 @@ impl StablePlatform {
 
 #[derive(Debug, Args)]
 struct StableFetchArgs {
-    #[arg(long, default_value = "P4suta/aozora")]
+    #[arg(long, default_value = "34dipity/aozora")]
     repository: String,
     #[arg(long)]
     tag: String,
@@ -932,9 +932,27 @@ mod tests {
     use std::path::Path;
 
     use anyhow::Result;
+    use clap::CommandFactory as _;
     use tar::{Builder, Header};
 
-    use super::{commit, repository, stable_version, unpack};
+    use super::{Cli, commit, repository, stable_version, unpack};
+
+    #[test]
+    fn stable_commands_read_the_current_repository() {
+        let mut command = Cli::command();
+        command.build();
+        let release = command.find_subcommand("release").expect("release");
+        for name in ["stable-resolve", "stable-fetch"] {
+            let defaults = release
+                .find_subcommand(name)
+                .expect("stable command")
+                .get_arguments()
+                .find(|argument| argument.get_id() == "repository")
+                .expect("repository option")
+                .get_default_values();
+            assert_eq!(defaults, ["34dipity/aozora"], "{name}");
+        }
+    }
 
     #[test]
     fn accepts_only_pinned_commits() {
@@ -948,9 +966,9 @@ mod tests {
         assert!(stable_version("1.2.3").is_ok());
         assert!(stable_version("1.2.3-rc.1").is_err());
         assert!(stable_version("latest").is_err());
-        assert!(repository("P4suta/aozora").is_ok());
-        assert!(repository("P4suta").is_err());
-        assert!(repository("P4suta/../aozora").is_err());
+        assert!(repository("34dipity/aozora").is_ok());
+        assert!(repository("34dipity").is_err());
+        assert!(repository("34dipity/../aozora").is_err());
     }
 
     #[test]
