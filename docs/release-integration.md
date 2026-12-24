@@ -19,7 +19,7 @@ Example:
 jobs:
   real-work:
     needs: [release-artifacts, rights-corpus, previous-pages]
-    uses: P4suta/aozora-wasm-static-html-example/.github/workflows/release-gate.yml@0123456789abcdef0123456789abcdef01234567
+    uses: 34dipity/aozora-wasm-static-html-example/.github/workflows/release-gate.yml@0123456789abcdef0123456789abcdef01234567
     with:
       lab_commit: 0123456789abcdef0123456789abcdef01234567
       aozora_commit: fedcba9876543210fedcba9876543210fedcba98

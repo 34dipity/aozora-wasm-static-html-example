@@ -24,7 +24,7 @@ bun run ci
 The versioned interfaces are [the rights corpus manifest](docs/corpus-manifest-v1.md) and [the worker protocol](docs/worker-protocol-v1.md).
 
 This repository owns the verifier, release orchestration, corpus and worker contracts, visual comparison, static-page composition, and consumer UI.
-Parser behavior and distribution workers belong in `P4suta/aozora`.
+Parser behavior and distribution workers belong in `34dipity/aozora`.
 Do not edit or commit `dist/`.
 
 Never update diagnostics or visual baselines automatically.

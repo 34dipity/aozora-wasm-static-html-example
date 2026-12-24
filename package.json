@@ -4,13 +4,13 @@
   "description": "Deterministic static HTML5 library generated from Aozora Bunko notation with aozora-wasm",
   "private": true,
   "license": "Apache-2.0 OR MIT",
-  "homepage": "https://p4suta.github.io/aozora-wasm-static-html-example/",
+  "homepage": "https://34dipity.github.io/aozora-wasm-static-html-example/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/P4suta/aozora-wasm-static-html-example.git"
+    "url": "git+https://github.com/34dipity/aozora-wasm-static-html-example.git"
   },
   "bugs": {
-    "url": "https://github.com/P4suta/aozora-wasm-static-html-example/issues"
+    "url": "https://github.com/34dipity/aozora-wasm-static-html-example/issues"
   },
   "type": "module",
   "packageManager": "bun@1.4.5",
